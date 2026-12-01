@@ -1,6 +1,7 @@
 package br.senai.monitoramento.controller;
 
 import br.senai.monitoramento.models.Maquinas;
+import br.senai.monitoramento.models.Producao;
 import br.senai.monitoramento.repository.MaquinaRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -81,6 +83,25 @@ public class MaquinaControllers {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(new Mensagem("Máquina " + id + " removida"));
+    }
+
+    @PostMapping("/producao")
+    public ResponseEntity<?> registrarProducao(@RequestBody Producao registro) {
+        if (registro.maquinaId() == null || registro.consumoKw() == null
+                || vazio(registro.horarioAcionamento()) || registro.pecasProduzidas() == null) {
+            return ResponseEntity.badRequest()
+                    .body(new Mensagem("Informe maquinaId, consumoKw, horarioAcionamento e pecasProduzidas"));
+        }
+        if (repository.buscarMaquina(registro.maquinaId()).isEmpty()) {
+            return ResponseEntity.badRequest()
+                    .body(new Mensagem("Máquina " + registro.maquinaId() + " não cadastrada"));
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(repository.registrarProducao(registro));
+    }
+
+    @GetMapping("/producao")
+    public List<Producao> listarProducao(@RequestParam(required = false) Long maquinaId) {
+        return repository.listarProducao(maquinaId);
     }
 
     private static boolean dadosIncompletos(Maquinas m) {
