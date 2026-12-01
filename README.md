@@ -5,7 +5,7 @@ API REST em **Java 21 + Spring Boot 4** para monitorar máquinas industriais: ca
 Projeto da Situação de Aprendizagem *Backend, DevOps e Computação em Nuvem* (Parte 1).
 
 - **Repositório:** https://github.com/henriqueVMdev/monitoramento-maquinas
-- **API publicada (Railway):** _adicionar a URL pública após o deploy_
+- **API publicada (Render):** _adicionar a URL pública após o deploy_
 - **Relatório:** [RELATORIO.md](RELATORIO.md)
 
 ## Estrutura do repositório
@@ -49,7 +49,7 @@ No Windows use `mvnw.cmd` no lugar de `./mvnw`.
 
 | Variável | Padrão | Para que serve |
 |---|---|---|
-| `PORT` | `8080` | Porta HTTP. A Railway define essa variável automaticamente. |
+| `PORT` | `8080` | Porta HTTP. O Render define essa variável automaticamente. |
 | `DADOS_DIR` | `dados` | Pasta onde ficam `maquinas.json` e `producao.json`. |
 
 ## Endpoints
@@ -126,24 +126,28 @@ Os testes gravam em `target/dados-teste`, separado dos dados reais.
 
 `.github/workflows/pipeline.yml` roda em todo push e pull request para `main` e `develop`: baixa o código, configura o Java 21, executa `mvn -B clean package` (compilação + testes + geração do `.jar`) e publica o `.jar` como artefato da execução. Se um teste falhar, o pipeline fica vermelho e o PR não deve ser integrado.
 
-## Deploy na Railway
+## Deploy no Render
 
-1. Em [railway.app](https://railway.app), **New Project → Deploy from GitHub repo → monitoramento-maquinas**.
-2. A Railway detecta o projeto Maven, compila e sobe o `.jar`. A porta vem da variável `PORT` (`server.port=${PORT:8080}`).
-3. Em **Settings → Networking → Generate Domain**, gere a URL pública.
-4. Com o deploy automático ligado na branch `main`, cada merge em `main` gera um novo deploy.
+1. Em [render.com](https://render.com), entre com o GitHub e clique em **New → Web Service**.
+2. Escolha o repositório **monitoramento-maquinas**, branch **main**. O Render detecta o `Dockerfile` e usa o runtime **Docker**.
+3. Plano **Free** e **Create Web Service**. O Render monta a imagem (compila com Maven e gera o `.jar`) e sobe a aplicação.
+4. A porta vem da variável `PORT`, que o Render define sozinho (`server.port=${PORT:8080}`). Não é preciso configurar nada.
+5. A URL pública aparece no topo do serviço (`https://monitoramento-maquinas.onrender.com` ou parecida).
+6. Com **Auto-Deploy** ligado, cada merge na `main` publica uma nova versão.
+
+No plano gratuito o serviço "dorme" depois de 15 minutos sem acesso; a primeira requisição depois disso demora cerca de um minuto para responder.
 
 ## Fluxo de versionamento
 
-- `main`: versão estável, publicada na Railway.
+- `main`: versão estável, publicada no Render.
 - `develop`: integração das funcionalidades.
 - `feature/*` e `fix/*`: uma branch por funcionalidade, integrada na `develop` por pull request.
 
-Branches usadas: `feature/models-maquinas`, `feature/persistencia-arquivos`, `feature/status-versao`, `feature/cadastro-maquinas`, `feature/atualizacao-exclusao`, `feature/producao`, `feature/testes`, `feature/pipeline`, `feature/deploy-railway`, `fix/id-maquina-removida`, `docs/readme-relatorio`.
+Branches usadas: `feature/models-maquinas`, `feature/persistencia-arquivos`, `feature/status-versao`, `feature/cadastro-maquinas`, `feature/atualizacao-exclusao`, `feature/producao`, `feature/testes`, `feature/pipeline`, `feature/deploy-railway`, `feature/deploy-render`, `fix/id-maquina-removida`, `docs/readme-relatorio`.
 
 ## Decisões tomadas onde o enunciado não define
 
-- **Armazenamento:** arquivos JSON na pasta `DADOS_DIR`, lidos ao iniciar e regravados a cada alteração. Não foi pedido banco de dados, e o arquivo evita perder tudo a cada reinício. Na Railway o disco do container é temporário: um novo deploy começa com os dados vazios, a não ser que se monte um volume e aponte `DADOS_DIR` para ele.
+- **Armazenamento:** arquivos JSON na pasta `DADOS_DIR`, lidos ao iniciar e regravados a cada alteração. Não foi pedido banco de dados, e o arquivo evita perder tudo a cada reinício. No Render o disco do container é temporário: um novo deploy começa com os dados vazios, a não ser que se monte um disco persistente (plano pago do Render) e aponte `DADOS_DIR` para ele.
 - **PUT e DELETE:** o enunciado pede atualização e exclusão, mas não define as rotas. Foram criadas `PUT /maquinas/{id}` e `DELETE /maquinas/{id}`.
 - **Código do cadastro:** `201 Created`, igual ao que a Parte 2 exige para cadastro.
 - **`/versao`:** devolve o nome e a versão definidos no `pom.xml`.
