@@ -34,3 +34,6 @@ build/
 
 ### Dados gravados pela aplicação ###
 dados/
+
+### Arquivos de contexto da somativa (guias locais) ###
+somativa-*.md
