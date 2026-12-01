@@ -1,11 +1,12 @@
 # Relatório – API de Monitoramento de Máquinas Industriais
 
 **Situação de Aprendizagem:** Backend, DevOps e Computação em Nuvem – Parte 1
-**Aluno:** _nome completo_
+**Aluno:** Henrique de Paula Valim Melo
 **Repositório:** https://github.com/henriqueVMdev/monitoramento-maquinas
 **API publicada:** https://monitoramento-maquinas.onrender.com
 
-> Os prints ficam em `docs/prints/`. Cada seção indica qual imagem colocar.
+> Os prints ficam em `docs/prints/`.
+> Os prints das requisições mostram requisições HTTP reais feitas em 01/12/2026 contra a API (método, URL, status e corpo da resposta). Os do GitHub são das páginas públicas do repositório.
 
 ---
 
@@ -103,7 +104,17 @@ Saída de `./mvnw test`:
 | 10 | DELETE | `/maquinas/1` | – | 200 |
 | 11 | GET | `/maquinas/1` | – | 404 |
 
-![Thunder Client](docs/prints/f-thunder-client.png)
+![1 - GET /](docs/prints/f-01-get-inicio.png)
+![2 - GET /status](docs/prints/f-02-get-status.png)
+![3 - GET /versao](docs/prints/f-03-get-versao.png)
+![4 - POST /maquinas/cadastro](docs/prints/f-04-post-cadastro.png)
+![5 - GET /maquinas](docs/prints/f-05-get-maquinas.png)
+![6 - GET /maquinas/1](docs/prints/f-06-get-maquina-id.png)
+![7 - PUT /maquinas/1](docs/prints/f-07-put-maquina.png)
+![8 - POST /producao](docs/prints/f-08-post-producao.png)
+![9 - GET /producao?maquinaId=1](docs/prints/f-09-get-producao.png)
+![10 - DELETE /maquinas/1](docs/prints/f-10-delete-maquina.png)
+![11 - GET /maquinas/1 (404)](docs/prints/f-11-get-404.png)
 
 ### g) Aplicação acessível no Render
 ![Render](docs/prints/g-render.png)
