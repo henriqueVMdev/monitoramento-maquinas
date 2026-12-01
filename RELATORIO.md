@@ -1,7 +1,7 @@
 # Relatório – API de Monitoramento de Máquinas Industriais
 
 **Situação de Aprendizagem:** Backend, DevOps e Computação em Nuvem – Parte 1
-**Aluno:** _nome completo_
+**Aluno:** Henrique de Paula Valim Melo
 **Repositório:** https://github.com/henriqueVMdev/monitoramento-maquinas
 **API publicada:** https://monitoramento-maquinas.onrender.com
 
