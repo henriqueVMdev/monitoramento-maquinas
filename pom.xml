@@ -10,9 +10,9 @@
 	</parent>
 	<groupId>br.senai</groupId>
 	<artifactId>monitoramento-maquinas</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>monitoramento-maquinas</name>
-	<description/>
+	<description>API REST de monitoramento de máquinas industriais - CloudTech Solutions</description>
 	<url/>
 	<licenses>
 		<license/>
