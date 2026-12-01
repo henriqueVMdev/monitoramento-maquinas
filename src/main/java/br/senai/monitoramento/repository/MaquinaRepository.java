@@ -46,7 +46,10 @@ public class MaquinaRepository {
     }
 
     public synchronized Maquinas cadastrarMaquina(Maquinas dados) {
-        long proximoId = maquinas.stream().mapToLong(Maquinas::id).max().orElse(0) + 1;
+        // considera também a produção para não reaproveitar o id de uma máquina removida
+        long proximoId = Math.max(
+                maquinas.stream().mapToLong(Maquinas::id).max().orElse(0),
+                producao.stream().mapToLong(Producao::maquinaId).max().orElse(0)) + 1;
         Maquinas nova = dados.comId(proximoId);
         maquinas.add(nova);
         gravar(ARQUIVO_MAQUINAS, maquinas);

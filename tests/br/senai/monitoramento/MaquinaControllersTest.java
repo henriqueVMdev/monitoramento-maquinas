@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.hasItem;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -136,6 +137,19 @@ class MaquinaControllersTest {
         long id = cadastrarMaquina();
         mockMvc.perform(delete("/maquinas/" + id)).andExpect(status().isOk());
         mockMvc.perform(get("/maquinas/" + id)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void naoReaproveitaIdDeMaquinaRemovidaComProducao() throws Exception {
+        long id = cadastrarMaquina();
+        String producao = """
+                {"maquinaId": %d, "consumoKw": 3.0, "horarioAcionamento": "07:00", "pecasProduzidas": 10}
+                """.formatted(id);
+        mockMvc.perform(post("/producao").contentType(MediaType.APPLICATION_JSON).content(producao));
+        mockMvc.perform(delete("/maquinas/" + id));
+
+        long novoId = cadastrarMaquina();
+        assertTrue(novoId > id);
     }
 
     private long cadastrarMaquina() throws Exception {
