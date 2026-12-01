@@ -3,7 +3,7 @@
 **Situação de Aprendizagem:** Backend, DevOps e Computação em Nuvem – Parte 1
 **Aluno:** _nome completo_
 **Repositório:** https://github.com/henriqueVMdev/monitoramento-maquinas
-**API publicada:** _URL do Render_
+**API publicada:** https://monitoramento-maquinas.onrender.com
 
 > Os prints ficam em `docs/prints/`. Cada seção indica qual imagem colocar.
 

@@ -5,7 +5,7 @@ API REST em **Java 21 + Spring Boot 4** para monitorar máquinas industriais: ca
 Projeto da Situação de Aprendizagem *Backend, DevOps e Computação em Nuvem* (Parte 1).
 
 - **Repositório:** https://github.com/henriqueVMdev/monitoramento-maquinas
-- **API publicada (Render):** _adicionar a URL pública após o deploy_
+- **API publicada (Render):** https://monitoramento-maquinas.onrender.com
 - **Relatório:** [RELATORIO.md](RELATORIO.md)
 
 ## Estrutura do repositório
