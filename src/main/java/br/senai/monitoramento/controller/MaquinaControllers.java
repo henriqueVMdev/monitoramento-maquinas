@@ -1,9 +1,17 @@
 package br.senai.monitoramento.controller;
 
+import br.senai.monitoramento.models.Maquinas;
 import br.senai.monitoramento.repository.MaquinaRepository;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 public class MaquinaControllers {
@@ -35,5 +43,32 @@ public class MaquinaControllers {
     @GetMapping("/versao")
     public Versao versao() {
         return new Versao("monitoramento-maquinas", versao);
+    }
+
+    @GetMapping("/maquinas")
+    public List<Maquinas> listarMaquinas() {
+        return repository.listarMaquinas();
+    }
+
+    @GetMapping("/maquinas/{id}")
+    public ResponseEntity<Maquinas> buscarMaquina(@PathVariable Long id) {
+        return ResponseEntity.of(repository.buscarMaquina(id));
+    }
+
+    @PostMapping("/maquinas/cadastro")
+    public ResponseEntity<?> cadastrarMaquina(@RequestBody Maquinas maquina) {
+        if (dadosIncompletos(maquina)) {
+            return ResponseEntity.badRequest()
+                    .body(new Mensagem("Informe nome, tipo, setor e status da máquina"));
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(repository.cadastrarMaquina(maquina));
+    }
+
+    private static boolean dadosIncompletos(Maquinas m) {
+        return vazio(m.nome()) || vazio(m.tipo()) || vazio(m.setor()) || vazio(m.status());
+    }
+
+    private static boolean vazio(String texto) {
+        return texto == null || texto.isBlank();
     }
 }
