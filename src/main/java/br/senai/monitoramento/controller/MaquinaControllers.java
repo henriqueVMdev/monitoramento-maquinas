@@ -5,9 +5,11 @@ import br.senai.monitoramento.repository.MaquinaRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -62,6 +64,23 @@ public class MaquinaControllers {
                     .body(new Mensagem("Informe nome, tipo, setor e status da máquina"));
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(repository.cadastrarMaquina(maquina));
+    }
+
+    @PutMapping("/maquinas/{id}")
+    public ResponseEntity<?> atualizarMaquina(@PathVariable Long id, @RequestBody Maquinas maquina) {
+        if (dadosIncompletos(maquina)) {
+            return ResponseEntity.badRequest()
+                    .body(new Mensagem("Informe nome, tipo, setor e status da máquina"));
+        }
+        return ResponseEntity.of(repository.atualizarMaquina(id, maquina));
+    }
+
+    @DeleteMapping("/maquinas/{id}")
+    public ResponseEntity<Mensagem> removerMaquina(@PathVariable Long id) {
+        if (!repository.removerMaquina(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(new Mensagem("Máquina " + id + " removida"));
     }
 
     private static boolean dadosIncompletos(Maquinas m) {
