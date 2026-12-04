@@ -6,7 +6,7 @@
 **API publicada:** https://monitoramento-maquinas.onrender.com
 
 > Os prints ficam em `docs/prints/`.
-> Os prints das requisições mostram requisições HTTP reais feitas em 01/12/2026 contra a API (método, URL, status e corpo da resposta). Os do GitHub são das páginas públicas do repositório.
+> Os prints das requisições foram feitos no Thunder Client (VS Code) em 04/12/2026 e mostram método, URL, status HTTP e corpo da resposta. Os prints dos testes são do terminal do VS Code com `./mvnw test`.
 
 ---
 
